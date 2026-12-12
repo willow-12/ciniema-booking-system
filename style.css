@@ -1,0 +1,314 @@
+/* GENERAL PAGE */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 50px;
+    font-family: Arial, sans-serif;
+    background: #100d18;
+    color: #f8f5ff;
+}
+
+/* MAIN HEADING */
+#heading {
+    color: #b77aff;
+    font-size: 42px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #c6bbd5;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+/* SECTION HEADING */
+body > h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+    border-left: 4px solid #a855f7;
+    padding-left: 12px;
+}
+
+/* MOVIE CONTAINER */
+.movie-container {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* MOVIE CARD */
+.Movie-card {
+    width: 280px;
+    flex-shrink: 0;
+    background: #211a2d;
+    border: 1px solid #382a49;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.Movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(168, 85, 247, 0.2);
+    border-color: #a855f7;
+}
+
+/* MOVIE IMAGE */
+.Movie-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+/* MOVIE TITLE */
+.Movie-card h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 16px 15px 10px;
+}
+
+/* MOVIE DETAILS */
+.Movie-card h4 {
+    color: #b9a9cc;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0 15px 12px;
+}
+
+/* MOVIE PRICE */
+.Movie-card h5 {
+    color: #c084fc;
+    font-size: 17px;
+    margin: 0 15px 18px;
+}
+
+
+/* DATE SECTION */
+.date-section {
+    margin: 35px 15px;
+}
+
+.date-section h2 {
+    color: #f8f5ff;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* DATE CONTAINER */
+.date-timeContainer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    padding: 22px;
+
+    background: linear-gradient(135deg, #21182e, #171120);
+    border: 1px solid #49345f;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* DATE BUTTONS */
+.date-timeContainer button {
+    min-width: 100px;
+    padding: 16px 18px;
+
+    background: #2b2039;
+    color: #d8c9e8;
+
+    border: 1px solid #49345f;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.date-timeContainer button:hover {
+    background: #49305f;
+    border-color: #b77aff;
+    color: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.2);
+}
+
+/* ACTIVE DATE */
+.date-timeContainer button.active {
+    background: linear-gradient(135deg, #a855f7, #7135c5);
+    color: white;
+
+    border-color: #c084fc;
+
+    box-shadow: 0 5px 18px rgba(168, 85, 247, 0.4);
+}
+/* SEAT SECTION */
+.seat-section {
+    margin: 40px 15px;
+}
+
+.seat-section h2 {
+    color: #f8f5ff;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* SEAT CONTAINER */
+.seat-container {
+    background: linear-gradient(135deg, #21182e, #171120);
+    border: 1px solid #49345f;
+    border-radius: 18px;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: fit-content;
+}
+
+/* EACH ROW */
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+/* INDIVIDUAL SEATS */
+.seat {
+    width: 42px;
+    height: 42px;
+
+    background: #382749;
+    color: #e9d5ff;
+
+    border: 1px solid #76519a;
+    border-radius: 10px 10px 5px 5px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* HOVER */
+.seat:hover {
+    background: #a855f7;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* SELECTED SEAT */
+.seat.selected {
+    background: #a855f7;
+    color: white;
+    border-color: #d8b4fe;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+}
+/* BOOKING SECTION */
+.booking-section {
+    margin: 45px 15px;
+    padding: 35px;
+    max-width: 650px;
+    background: linear-gradient(145deg, #251a35, #171120);
+    border: 1px solid #49345f;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* NAME AND EMAIL INPUTS */
+#name,
+#email {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin: 18px 0;
+
+    background: #21182e;
+    color: white;
+
+    border: 1px solid #60447d;
+    border-radius: 12px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+/* PLACEHOLDER */
+#name::placeholder,
+#email::placeholder {
+    color: #b49acb;
+}
+
+/* INPUT FOCUS */
+#name:focus,
+#email:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+    background: #2b2039;
+}
+
+/* BOOKING BUTTON */
+#book-button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+
+    background: linear-gradient(135deg, #a855f7, #7135c5);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* HOVER */
+#book-button:hover {
+    background: linear-gradient(135deg, #c084fc, #9333ea);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.35);
+}
+
+/* CLICK */
+#book-button:active {
+    transform: scale(0.97);
+}
+
+/* YOUR PERSONALITY SECTION */
+.booking-section h2,
+.booking-section h3 {
+    color: #d8b4fe;
+    text-align: center;
+}
+
+.booking-section h2 {
+    font-size: 28px;
+}
+
+.booking-section h3 {
+    font-size: 20px;
+    font-style: italic;
+}
