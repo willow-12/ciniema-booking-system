@@ -10,7 +10,8 @@ const movieDescription2=document.getElementById("movie-description2");
 const movieDescription3=document.getElementById("movie-description3");
 const movieDescription4=document.getElementById("movie-description4");
 const movieDescription5=document.getElementById("movie-description5");
-
+const seat=document.querySelectorAll(".seat");
+const bookButton=document.getElementById("book-button");
 movieCard1.addEventListener("click",()=> {
 movieDescription1.showModal();
 }
@@ -37,4 +38,13 @@ movieDescription5.showModal();
     });
     
  });
+seat.forEach(button=>{
+    button.addEventListener('click',()=>{
+        button.classList.toggle("selected");
+
+    });
+});
+bookButton.addEventListener("click",()=>{
+button.classList.toggle("selected");
+});
 
