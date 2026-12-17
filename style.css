@@ -365,7 +365,7 @@ body > section > h1 {
     margin: 15px 0 35px;
 
     color: white;
-    background: linear-gradient(135deg, #bd75ff, #7136b5);
+    background: linear-gradient(135deg, #3e7597, #465c79);
 
     border: none;
     border-radius: 12px;
@@ -500,4 +500,28 @@ dialog[id^="movie-description"] p {
     dialog[id^="movie-description"] {
         padding: 23px;
     }
+}
+.select {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 28px;
+
+    color: white;
+    background: linear-gradient(135deg, #bd75ff, #7136b5);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+}
+
+.select.selected {
+    background: linear-gradient(135deg, #3e7597, #465c79);
+    border: 1px solid #c084fc;
+    color: white;
 }
