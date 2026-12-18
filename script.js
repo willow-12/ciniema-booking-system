@@ -25,8 +25,8 @@ const bookingList = document.getElementById("booking-list");
 // SELECTED BOOKING INFORMATION
 
 let selectedMovie = null;
-let selectedDate = "Sat, Dec 12";
-let selectedTime = "2:00 PM";
+let selectedDate = "2026-12-12";
+let selectedTime = "14:00";
 let moviePrice = 0;
 
 
