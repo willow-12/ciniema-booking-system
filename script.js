@@ -253,6 +253,8 @@ bookingForm.addEventListener("submit", async (event) => {
         }
 
         alert(result.message);
+        await loadBookings();
+
 
         // CLEAR SEAT SELECTIONS
 
@@ -334,17 +336,65 @@ async function loadBookings() {
             const id = document.createElement("p");
             id.textContent = `Booking ID: ${booking.id}`;
 
-            bookingCard.append(
-                title,
-                date,
-                time,
-                seats,
-                price,
-                id
-            );
+const cancelButton = document.createElement("button");
 
-            bookingList.appendChild(bookingCard);
+cancelButton.textContent = "Cancel Booking";
+cancelButton.classList.add("cancel-booking");
 
+cancelButton.addEventListener("click", async () => {
+
+
+    const confirmCancel = confirm("Are you sure you want to cancel this booking?");
+
+    if (!confirmCancel) {
+        return;}
+        cancelButton.disabled = true;
+    
+
+    try {
+
+        const response = await fetch("cancel_booking.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id: booking.id
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Cancellation failed!");
+        }
+
+        alert(result.message);
+
+        await loadBookings();
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+cancelButton.disabled = false;
+    }
+
+});
+
+bookingCard.append(
+    title,
+    date,
+    time,
+    seats,
+    price,
+    id,
+    cancelButton
+);
+
+bookingList.appendChild(bookingCard);
+
+           
         });
 
     } catch (error) {
