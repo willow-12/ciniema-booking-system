@@ -1,199 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Cinema Booking System</title>
-        <link rel="stylesheet" href="style.css">
-        <script src="script.js" defer ></script>
-    </head>
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
         <h1 id="heading">Elite Cinema</h1>
-        <h2> Book online , pay at the counter!</h2>
-        <h3>Now Showing</h3>
+        <h2>Book online, pay at the counter!</h2>
+    </header>
+
+    <main>
+        <h3 class="section-heading">Now Showing</h3>
+
         <div id="movie-container">
-        <div class="Movie-card1">
-            <img src="https://i.pinimg.com/736x/85/7c/1b/857c1b80a783ac00d1f2a6af40b00964.jpg" alt="Spider-man">
-<h3> Spider-man</h3>
-<h4>Fantasy,1h 50m</h4>
-<h5>955 birr</h4>
-    
+            <div class="movie-card" data-movie="Spider-Man" data-price="955">
+                <img src="https://i.pinimg.com/736x/85/7c/1b/857c1b80a783ac00d1f2a6af40b00964.jpg" alt="Spider-Man">
+                <h3>Spider-Man</h3>
+                <h4>Fantasy, 2h 1m</h4>
+                <h5>955 birr</h5>
+            </div>
 
+            <div class="movie-card" data-movie="Pride and Prejudice" data-price="863">
+                <img src="https://i.pinimg.com/736x/50/45/0c/50450c1976fcdb9a5e99427f37ba2bc4.jpg" alt="Pride and Prejudice">
+                <h3>Pride and Prejudice</h3>
+                <h4>Romance, 2h 9m</h4>
+                <h5>863 birr</h5>
+            </div>
+
+            <div class="movie-card" data-movie="The Shawshank Redemption" data-price="463">
+                <img src="https://i.pinimg.com/736x/ea/b5/38/eab538d65b71d11bb4333ebfa5ea0c29.jpg" alt="The Shawshank Redemption">
+                <h3>The Shawshank Redemption</h3>
+                <h4>Drama, 2h 22m</h4>
+                <h5>463 birr</h5>
+            </div>
+
+            <div class="movie-card" data-movie="The Coffee Addict" data-price="499">
+                <img src="https://i.pinimg.com/736x/a3/84/5b/a3845bb6322a0b3ae72eb79b323d8096.jpg" alt="The Coffee Addict">
+                <h3>The Coffee Addict</h3>
+                <h4>Comedy, 2h 7m</h4>
+                <h5>499 birr</h5>
+            </div>
+
+            <div class="movie-card" data-movie="The Art of Beginning" data-price="1000">
+                <img src="https://i.pinimg.com/736x/d6/5d/a0/d65da02f644e09c5b65cd2975bfbd743.jpg" alt="The Art of Beginning">
+                <h3>The Art of Beginning</h3>
+                <h4>Documentary, 2h 7m</h4>
+                <h5>1000 birr</h5>
+            </div>
         </div>
-<div class="Movie-card2">
-    <img src="https://i.pinimg.com/736x/50/45/0c/50450c1976fcdb9a5e99427f37ba2bc4.jpg" alt="pride and prejudice">
-<h3> Pride and Prejudice</h3>
-<h4>Romance,2h 15m</h4>
-<h4>863birr</h4>
-    
 
-</div>
-<div class="Movie-card3">
-    <img src="https://i.pinimg.com/736x/ea/b5/38/eab538d65b71d11bb4333ebfa5ea0c29.jpg" alt="The Shawshank Redemption">
-<h3> The Shawshank Redemption</h3>
-<h4>Prison drama about hope and friendship.,1h 15m</h4>
-<h4>463birr</h4>
+        <section class="booking-section">
+            <h1>Date and Time</h1>
 
-</div>
-<div class="Movie-card4">
-    <img src="https://i.pinimg.com/736x/a3/84/5b/a3845bb6322a0b3ae72eb79b323d8096.jpg" alt="The Addict">
-<h3> The Coffee Addict</h3>
-<h4>comedy,2h 7m</h4>
-<h4>499birr</h4>
+            <div class="date-timeContainer">
+                <section class="date-section">
+                    <h2>Date</h2>
+                    <button class="active">Sat, Dec 12</button>
+                    <button>Sun, Dec 13</button>
+                    <button>Mon, Dec 14</button>
+                    <button>Tue, Dec 15</button>
+                    <button>Wed, Dec 16</button>
+                    <button>Thu, Dec 17</button>
+                </section>
 
-</div>
-<div class="Movie-card5">
-    <img src="https://i.pinimg.com/736x/d6/5d/a0/d65da02f644e09c5b65cd2975bfbd743.jpg" alt="The Addict">
-<h3> The Art of Beginning</h3>
-<h4>Documentary,2h 7m</h4>
-<h4>1000birr</h4>
-
-</div>
-
-</div>
-<section>
-    <h1> Date and Time</h1>
-    <div class="date-timeContainer">
-        <section class="date-section">
-
-    <h2>Date</h2>
-
-    <div class="date-timeContainer">
-
-        <button class="active">Sat, Dec 12</button>
-        <button>Sun, Dec 13</button>
-        <button>Mon, Dec 14</button>
-        <button>Tue, Dec 15</button>
-        <button>Wed, Dec 16</button>
-        <button>Thu, Dec 17</button> 
-    </section>
- 
-        <section class="time-section">
-            <h2>Time</h2>
-            <button>2:00 PM</button>
-            <button>5:00 PM</button>
-            <button>8:00 PM</button>
+                <section class="time-section">
+                    <h2>Time</h2>
+                    <button class="active">2:00 PM</button>
+                    <button>5:00 PM</button>
+                    <button>8:00 PM</button>
+                </section>
+            </div>
         </section>
-    </div>
-<section class="seat-section">
-    <h2>Seats</h2>
-    <div class="seat-container">
-        <div class="row">
-            <button class="seat">A1</button>
-            <button class="seat">A2</button>
-            <button class="seat">A3</button>
-            <button class="seat">A4</button>
-            <button class="seat">A5</button>
-            <button class="seat">A6</button>
-            <button class="seat">A7</button>
-            <button class="seat">A8</button>
+
+        <section class="seat-section">
+            <h2>Choose Your Seats</h2>
+
+            <div class="seat-container">
+                <div class="row">
+                    <button class="seat">A1</button><button class="seat">A2</button>
+                    <button class="seat">A3</button><button class="seat">A4</button>
+                    <button class="seat">A5</button><button class="seat">A6</button>
+                    <button class="seat">A7</button><button class="seat">A8</button>
+                </div>
+                <div class="row">
+                    <button class="seat">B1</button><button class="seat">B2</button>
+                    <button class="seat">B3</button><button class="seat">B4</button>
+                    <button class="seat">B5</button><button class="seat">B6</button>
+                    <button class="seat">B7</button><button class="seat">B8</button>
+                </div>
+                <div class="row">
+                    <button class="seat">C1</button><button class="seat">C2</button>
+                    <button class="seat">C3</button><button class="seat">C4</button>
+                    <button class="seat">C5</button><button class="seat">C6</button>
+                    <button class="seat">C7</button><button class="seat">C8</button>
+                </div>
+                <div class="row">
+                    <button class="seat">D1</button><button class="seat">D2</button>
+                    <button class="seat">D3</button><button class="seat">D4</button>
+                    <button class="seat">D5</button><button class="seat">D6</button>
+                    <button class="seat">D7</button><button class="seat">D8</button>
+                </div>
+                <div class="row">
+                    <button class="seat vip">E1</button><button class="seat vip">E2</button>
+                    <button class="seat vip">E3</button><button class="seat vip">E4</button>
+                    <button class="seat vip">E5</button><button class="seat vip">E6</button>
+                    <button class="seat vip">E7</button><button class="seat vip">E8</button>
+                </div>
+                <div class="row">
+                    <button class="seat vip">F1</button><button class="seat vip">F2</button>
+                    <button class="seat vip">F3</button><button class="seat vip">F4</button>
+                    <button class="seat vip">F5</button><button class="seat vip">F6</button>
+                    <button class="seat vip">F7</button><button class="seat vip">F8</button>
+                </div>
             </div>
-            
-            <div class="row">
-            <button class="seat">B1</button>
-            <button class="seat">B2</button>
-            <button class="seat">B3</button>
-            <button class="seat">B4</button>
-            <button class="seat">B5</button>
-            <button class="seat">B6</button>
-            <button class="seat">B7</button>
-            <button class="seat">B8</button>
 
+            <p class="vip-note">Rows E and F are VIP seats and cost 400 birr extra per seat.</p>
+            <p id="seat-count">Selected seats: 0</p>
+            <p id="total-price">Total: 0 birr</p>
+        </section>
+
+        <section class="customer-section">
+            <h2>Your Details</h2>
+            <form id="booking-form">
+                <input type="text" id="name" placeholder="Enter your name" required>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+                <button type="submit" id="book-button">Book Now</button>
+            </form>
+        </section>
+
+        <section class="my-bookings">
+            <h2>My Bookings</h2>
+            <div id="booking-list">
+                <p id="empty-bookings">No bookings yet.</p>
             </div>
-<div class="row">
-            <button class="seat">C1</button>
-            <button class="seat">C2</button>
-            <button class="seat">C3</button>
-            <button class="seat">C4</button>
-            <button class="seat">C5</button>
-            <button class="seat">C6</button>
-            <button class="seat">C7</button>
-            <button class="seat">C8</button>
-        </div>
-<div class="row">
-            <button class="seat">D1</button>
-            <button class="seat">D2</button>
-            <button class="seat">D3</button>
-            <button class="seat">D4</button>
-            <button class="seat">D5</button>
-            <button class="seat">D6</button>
-            <button class="seat">D7</button>
-            <button class="seat">D8</button>
-</div>
-<div class="row">
-            <button class="seat">E1</button>
-            <button class="seat">E2</button>
-            <button class="seat">E3</button>
-            <button class="seat">E4</button>
-            <button class="seat">E5</button>
-            <button class="seat">E6</button>
-            <button class="seat">E7</button>
-            <button class="seat">E8</button>
-</div>
-     <div class="row">
-            <button class="seat">F1</button>
-            <button class="seat">F2</button>
-            <button class="seat">F3</button>
-            <button class="seat">F4</button>
-            <button class="seat">F5</button>
-            <button class="seat">F6</button>
-            <button class="seat">F7</button>
-            <button class="seat">F8</button>  
-    </div>
-    </div>
-<h3>Rows E and F (bold border) are VIP and cost 400 more.</h3>
-<h2>Your Details</h2>
-<input type="text" id="name" placeholder="Enter your name">
-<input type="email"id="email" placeholder="Enter your email address">
-<button id="book-button">Book Now</button>
-<h2>My Bookings</h2>
-<h3>No bookings yet.</h3>
-<dialog id="movie-description1">
-        <p>Spider-Man (2002)
+        </section>
+    </main>
 
-After being bitten by a genetically modified spider, shy teenager Peter Parker discovers he has extraordinary powers. As he learns to balance his new abilities with everyday life, he faces a dangerous enemy and realizes that being a hero comes with great responsibility. An exciting mix of action, adventure, humor, and emotion! 🕷️
+    <!-- MOVIE DESCRIPTION DIALOGS -->
 
-Genre: Action, Adventure, Sci-Fi
-Duration: 2h 1min
-Rating: PG-13</p>
-<button class="close-dialog">close-description</button>
-<button class="select">select this movie</button>
+    <dialog id="movie-description1">
+        <p><strong>Spider-Man (2002)</strong><br><br>
+        After being bitten by a genetically modified spider, shy teenager Peter Parker discovers he has extraordinary powers. As he learns to balance his new abilities with everyday life, he faces a dangerous enemy and realizes that being a hero comes with great responsibility.<br><br>
+        Genre: Action, Adventure, Sci-Fi<br>Duration: 2h 1min<br>Rating: PG-13</p>
+        <button class="close-dialog">Close</button>
+        <button class="select">Select this movie</button>
     </dialog>
+
     <dialog id="movie-description2">
-     <p>   Pride and Prejudice (2005)
-
-Set in 19th-century England, Elizabeth Bennet is a witty and independent young woman whose life takes an unexpected turn when she meets the wealthy and seemingly arrogant Mr. Darcy. As misunderstandings, family expectations, and unexpected feelings unfold, both must learn to look beyond first impressions.
-
-Genre: Romance, Drama
-Duration: 2h 9min
-Rating: PG </p>
-<button class="close-dialog">close-description</button>
-<button class="select">select this movie</button>
-        </dialog>
-        <dialog id="movie-description3">
-        <p>The Shawshank Redemption (1994)
-Genre: Drama, Prison
-
-Andy Dufresne, a banker wrongly convicted of murder, finds himself serving a life sentence in Shawshank Prison. Through an unexpected friendship with fellow prisoner Red, Andy holds onto hope and discovers the strength to keep believing in a better future.
-</p>
-<button class="close-dialog">close-description</button>
-<button class="select">select this movie</button>
-        </dialog>
-        <dialog id="movie-description4">
-            <p>The Coffee Addict
-Genre: Comedy
-
-Meet a young coffee enthusiast whose love for caffeine turns ordinary everyday situations into hilarious adventures. From morning coffee emergencies to ridiculous attempts to function without a cup, life is never boring when coffee is involved!</p>
-<button class="close-dialog">close-description</button>
-<button class="select">select this movie</button>
+        <p><strong>Pride and Prejudice (2005)</strong><br><br>
+        Elizabeth Bennet is a witty and independent young woman whose life takes an unexpected turn when she meets the wealthy Mr. Darcy. Both must learn to look beyond first impressions.<br><br>
+        Genre: Romance, Drama<br>Duration: 2h 9min<br>Rating: PG</p>
+        <button class="close-dialog">Close</button>
+        <button class="select">Select this movie</button>
     </dialog>
-    <dialog id="movie-description5">
-        <p>The Art of Beginning,
-Genre: Documentary
 
-Every great journey starts somewhere. This inspiring documentary explores the courage to take the first step, overcome uncertainty, embrace new opportunities, and discover that sometimes the hardest part of achieving something great is simply beginning.</p>
-<button class="close-dialog">close-description</button>
-<button class="select">select this movie</button>
-</dialog>
+    <dialog id="movie-description3">
+        <p><strong>The Shawshank Redemption (1994)</strong><br><br>
+        Andy Dufresne, a banker wrongly convicted of murder, finds himself serving a life sentence in Shawshank Prison. Through an unexpected friendship with Red, Andy holds onto hope.<br><br>
+        Genre: Drama<br>Duration: 2h 22min</p>
+        <button class="close-dialog">Close</button>
+        <button class="select">Select this movie</button>
+    </dialog>
+
+    <dialog id="movie-description4">
+        <p><strong>The Coffee Addict</strong><br><br>
+        Meet a young coffee enthusiast whose love for caffeine turns ordinary everyday situations into hilarious adventures.<br><br>
+        Genre: Comedy<br>Duration: 2h 7min</p>
+        <button class="close-dialog">Close</button>
+        <button class="select">Select this movie</button>
+    </dialog>
+
+    <dialog id="movie-description5">
+        <p><strong>The Art of Beginning</strong><br><br>
+        This inspiring documentary explores the courage to take the first step, overcome uncertainty, and embrace new opportunities.<br><br>
+        Genre: Documentary<br>Duration: 2h 7min</p>
+        <button class="close-dialog">Close</button>
+        <button class="select">Select this movie</button>
+    </dialog>
 
 </body>
 </html>
