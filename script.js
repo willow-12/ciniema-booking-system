@@ -37,9 +37,7 @@ let moviePrice = 0;
 movieCards.forEach((card, index) => {
 
     card.addEventListener("click", () => {
-
         dialogs[index].showModal();
-
     });
 
 });
@@ -50,9 +48,7 @@ movieCards.forEach((card, index) => {
 closeDialogButtons.forEach(button => {
 
     button.addEventListener("click", () => {
-
         button.closest("dialog").close();
-
     });
 
 });
@@ -67,20 +63,13 @@ selectButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
 
         selectedMovie = movieCards[index].dataset.movie;
-
         moviePrice = Number(movieCards[index].dataset.price);
-
-        // Remove previous movie selection
 
         movieCards.forEach(card => {
             card.classList.remove("selected-movie");
         });
 
-        // Highlight selected movie
-
         movieCards[index].classList.add("selected-movie");
-
-        // Close dialog
 
         button.closest("dialog").close();
 
@@ -105,7 +94,7 @@ dateButtons.forEach(button => {
 
         button.classList.add("active");
 
-        selectedDate = button.textContent.trim();
+        selectedDate = button.dataset.date;
 
     });
 
@@ -126,7 +115,7 @@ timeButtons.forEach(button => {
 
         button.classList.add("active");
 
-        selectedDate = button.dataset.date;
+        selectedTime = button.dataset.time;
 
     });
 
@@ -182,15 +171,14 @@ function updateTotal() {
 
 
 // =========================================
-// BOOKING
+// BOOKING — PHP / MYSQL
 // =========================================
 
-bookingForm.addEventListener("submit", (event) => {
+bookingForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
     const customerName = document.getElementById("name").value.trim();
-
     const customerEmail = document.getElementById("email").value.trim();
 
     const selectedSeats = document.querySelectorAll(".seat.selected");
@@ -198,24 +186,25 @@ bookingForm.addEventListener("submit", (event) => {
     // VALIDATION
 
     if (!selectedMovie) {
-
         alert("Please select a movie first!");
-
         return;
-
     }
 
     if (selectedSeats.length === 0) {
-
         alert("Please select at least one seat!");
-
         return;
+    }
 
+    if (customerName === "" || customerEmail === "") {
+        alert("Please enter your name and email!");
+        return;
     }
 
     // GET SELECTED SEAT NUMBERS
 
-    const seatNumbers = Array.from(selectedSeats).map(seat => seat.textContent);
+    const seatNumbers = Array.from(selectedSeats).map(seat =>
+        seat.textContent.trim()
+    );
 
     // CALCULATE TOTAL PRICE
 
@@ -233,74 +222,66 @@ bookingForm.addEventListener("submit", (event) => {
 
     });
 
-    // CREATE BOOKING CARD
+    // BOOKING DATA
 
-    const bookingCard = document.createElement("div");
+    const bookingData = {
+        customer_name: customerName,
+        customer_email: customerEmail,
+        movie_name: selectedMovie,
+        booking_date: selectedDate,
+        booking_time: selectedTime,
+        seats: seatNumbers,
+        total_price: total
+    };
 
-    bookingCard.classList.add("booking-card");
+    bookButton.disabled = true;
 
-    const bookingTitle = document.createElement("h3");
-    bookingTitle.textContent = selectedMovie;
+    try {
 
-    const nameParagraph = document.createElement("p");
-    nameParagraph.textContent = `Customer: ${customerName}`;
+        const response = await fetch("book.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bookingData)
+        });
 
-    const emailParagraph = document.createElement("p");
-    emailParagraph.textContent = `Email: ${customerEmail}`;
+        const result = await response.json();
 
-    const dateParagraph = document.createElement("p");
-    dateParagraph.textContent = `Date: ${selectedDate}`;
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Booking failed!");
+        }
 
-    const timeParagraph = document.createElement("p");
-    timeParagraph.textContent = `Time: ${selectedTime}`;
+        alert(result.message);
 
-    const seatsParagraph = document.createElement("p");
-    seatsParagraph.textContent = `Seats: ${seatNumbers.join(", ")}`;
+        // CLEAR SEAT SELECTIONS
 
-    const priceParagraph = document.createElement("p");
-    priceParagraph.textContent = `Total: ${total.toLocaleString()} birr`;
+        seats.forEach(seat => {
+            seat.classList.remove("selected");
+        });
 
-    // ADD INFORMATION TO BOOKING CARD
+        updateTotal();
 
-    bookingCard.append(
-        bookingTitle,
-        nameParagraph,
-        emailParagraph,
-        dateParagraph,
-        timeParagraph,
-        seatsParagraph,
-        priceParagraph
-    );
+        // RESET FORM
 
-    // REMOVE EMPTY MESSAGE
+        bookingForm.reset();
 
-    const emptyMessage = document.getElementById("empty-bookings");
+    } catch (error) {
 
-    if (emptyMessage) {
-        emptyMessage.remove();
+        console.error(error);
+        alert(error.message);
+
+    } finally {
+
+        bookButton.disabled = false;
+
     }
-
-    // DISPLAY BOOKING
-
-    bookingList.appendChild(bookingCard);
-
-    // SUCCESS MESSAGE
-
-    alert("Your booking has been completed successfully!");
-
-    // RESET SELECTIONS
-
-    seats.forEach(seat => {
-        seat.classList.remove("selected");
-    });
-
-    updateTotal();
-
-    bookingForm.reset();
 
 });
 
 
+// =========================================
 // INITIAL PRICE DISPLAY
+// =========================================
 
 updateTotal();
