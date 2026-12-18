@@ -3,7 +3,6 @@
    ELITE CINEMA — PREMIUM DARK THEME
 ========================================= */
 
-/* GLOBAL */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -25,9 +24,7 @@ body {
         #0c0913;
 }
 
-/* =========================================
-   HEADINGS
-========================================= */
+/* HEADINGS */
 
 #heading {
     font-size: clamp(36px, 5vw, 58px);
@@ -38,23 +35,21 @@ body {
     text-shadow: 0 0 25px rgba(184, 108, 255, 0.35);
 }
 
-body > h2 {
+header h2 {
     font-size: 17px;
     color: #a99bb9;
     font-weight: 400;
     margin-bottom: 55px;
 }
 
-body > h3 {
+.section-heading {
     font-size: 27px;
     margin-bottom: 30px;
     padding-left: 15px;
     border-left: 4px solid #bd75ff;
 }
 
-/* =========================================
-   MOVIE CARDS
-========================================= */
+/* MOVIE CARDS */
 
 #movie-container {
     display: flex;
@@ -64,46 +59,30 @@ body > h3 {
     margin-bottom: 75px;
 }
 
-.Movie-card1,
-.Movie-card2,
-.Movie-card3,
-.Movie-card4,
-.Movie-card5 {
+.movie-card {
     width: 220px;
     flex: 1 1 200px;
     max-width: 280px;
     overflow: hidden;
-    position: relative;
-
     background: linear-gradient(145deg, #241a32, #17111f);
     border: 1px solid #3a294c;
     border-radius: 18px;
-
     cursor: pointer;
-
-    transition:
-        transform 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
+    transition: 0.35s ease;
 }
 
-.Movie-card1:hover,
-.Movie-card2:hover,
-.Movie-card3:hover,
-.Movie-card4:hover,
-.Movie-card5:hover {
+.movie-card:hover {
     transform: translateY(-10px);
     border-color: #bd75ff;
     box-shadow: 0 18px 40px rgba(153, 76, 220, 0.22);
 }
 
-/* MOVIE POSTERS */
+.movie-card.selected-movie {
+    border: 2px solid #bd75ff;
+    box-shadow: 0 0 20px rgba(189, 117, 255, 0.3);
+}
 
-.Movie-card1 img,
-.Movie-card2 img,
-.Movie-card3 img,
-.Movie-card4 img,
-.Movie-card5 img {
+.movie-card img {
     width: 100%;
     height: 290px;
     display: block;
@@ -111,107 +90,78 @@ body > h3 {
     transition: transform 0.5s ease;
 }
 
-.Movie-card1:hover img,
-.Movie-card2:hover img,
-.Movie-card3:hover img,
-.Movie-card4:hover img,
-.Movie-card5:hover img {
+.movie-card:hover img {
     transform: scale(1.06);
 }
 
-/* MOVIE TITLES */
-
-.Movie-card1 h3,
-.Movie-card2 h3,
-.Movie-card3 h3,
-.Movie-card4 h3,
-.Movie-card5 h3 {
+.movie-card h3 {
     font-size: 18px;
     color: #fff;
     margin: 17px 15px 10px;
 }
 
-/* MOVIE DETAILS */
-
-.Movie-card1 h4,
-.Movie-card2 h4,
-.Movie-card3 h4,
-.Movie-card4 h4,
-.Movie-card5 h4 {
+.movie-card h4 {
     font-size: 13px;
     font-weight: 400;
     color: #b9a9ca;
     margin: 0 15px 12px;
 }
 
-/* MOVIE PRICES */
-
-.Movie-card1 h5,
-.Movie-card2 h5,
-.Movie-card3 h5,
-.Movie-card4 h5,
-.Movie-card5 h5 {
+.movie-card h5 {
     color: #d39aff;
     font-size: 17px;
     margin: 12px 15px 20px;
 }
 
-/* =========================================
-   DATE AND TIME
-========================================= */
+/* SECTIONS */
 
-body > section {
+.booking-section,
+.seat-section,
+.customer-section,
+.my-bookings {
     margin: 60px 0;
 }
 
-body > section > h1 {
+.booking-section > h1 {
     font-size: 30px;
     margin-bottom: 25px;
 }
 
+/* DATE AND TIME */
+
+.date-timeContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 22px;
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #21172e, #17111f);
+    border: 1px solid #49345d;
+    border-radius: 18px;
+}
+
 .date-section,
 .time-section {
-    margin: 15px 0;
+    flex: 1 1 300px;
 }
 
 .date-section h2,
 .time-section h2 {
     font-size: 20px;
     color: #e3c8ff;
-    margin-bottom: 18px;
+    margin: 15px 0 18px;
 }
-
-/* DATE/TIME PANELS */
-
-.date-timeContainer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-    align-items: center;
-
-    padding: 22px;
-    margin-bottom: 25px;
-
-    background: linear-gradient(145deg, #21172e, #17111f);
-    border: 1px solid #49345d;
-    border-radius: 18px;
-}
-
-/* DATE AND TIME BUTTONS */
 
 .date-timeContainer button {
     padding: 15px 20px;
     min-width: 105px;
-
+    margin: 4px;
     color: #d8c6e9;
     background: #2b2038;
-
     border: 1px solid #4b375e;
     border-radius: 12px;
-
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -230,13 +180,7 @@ body > section > h1 {
     box-shadow: 0 5px 20px rgba(183, 107, 250, 0.3);
 }
 
-/* =========================================
-   SEAT SELECTION
-========================================= */
-
-.seat-section {
-    margin: 65px 0;
-}
+/* SEATS */
 
 .seat-section h2 {
     font-size: 29px;
@@ -248,15 +192,12 @@ body > section > h1 {
     max-width: 100%;
     padding: 35px;
     margin: 20px auto;
-
     display: flex;
     flex-direction: column;
     gap: 17px;
-
     background: linear-gradient(145deg, #241a32, #17111f);
     border: 1px solid #52396b;
     border-radius: 22px;
-
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
 }
 
@@ -268,10 +209,8 @@ body > section > h1 {
     font-size: 12px;
     font-weight: bold;
     color: #d5a4ff;
-
     padding: 12px;
     margin-bottom: 20px;
-
     border-bottom: 3px solid #c084fc;
     border-radius: 50%;
     box-shadow: 0 12px 20px -15px #c084fc;
@@ -286,16 +225,12 @@ body > section > h1 {
 .seat {
     width: 43px;
     height: 43px;
-
     color: #e7d4f8;
     background: #382749;
-
     border: 1px solid #79539c;
     border-radius: 10px 10px 5px 5px;
-
     font-size: 12px;
     font-weight: 600;
-
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -313,36 +248,45 @@ body > section > h1 {
     box-shadow: 0 0 15px rgba(182, 106, 245, 0.5);
 }
 
-.seat-section > h3 {
-    text-align: center;
-    color: #bba9cc;
-    font-size: 14px;
-    font-weight: 400;
-    margin-top: 20px;
+.seat.vip {
+    border: 2px solid #d6a8ff;
 }
 
-/* =========================================
-   CUSTOMER DETAILS AND BOOKING
-========================================= */
+.vip-note,
+#seat-count,
+#total-price {
+    text-align: center;
+    color: #bba9cc;
+    margin: 15px 0;
+}
+
+#total-price {
+    font-size: 20px;
+    color: #d6a8ff;
+    font-weight: bold;
+}
+
+/* CUSTOMER DETAILS */
+
+.customer-section h2,
+.my-bookings h2 {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
 
 #name,
 #email {
     display: block;
     width: 100%;
     max-width: 550px;
-
     padding: 17px 20px;
     margin: 18px 0;
-
     color: white;
     background: #20172c;
-
     border: 1px solid #503966;
     border-radius: 12px;
-
     font-size: 15px;
     outline: none;
-
     transition: 0.3s ease;
 }
 
@@ -360,19 +304,14 @@ body > section > h1 {
 #book-button {
     width: 100%;
     max-width: 550px;
-
     padding: 17px;
     margin: 15px 0 35px;
-
     color: white;
-    background: linear-gradient(135deg, #3e7597, #465c79);
-
+    background: linear-gradient(135deg, #8d50bd, #7136b5);
     border: none;
     border-radius: 12px;
-
     font-size: 17px;
     font-weight: bold;
-
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -382,47 +321,50 @@ body > section > h1 {
     box-shadow: 0 10px 25px rgba(189, 117, 255, 0.3);
 }
 
-#book-button:active {
-    transform: scale(0.98);
+/* MY BOOKINGS */
+
+#booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-/* =========================================
-   MY BOOKINGS
-========================================= */
-
-body > h2:last-of-type {
-    color: #e2c7ff;
+.booking-card {
+    padding: 22px;
+    background: #1c1526;
+    border: 1px solid #49345d;
+    border-radius: 14px;
+    line-height: 1.8;
 }
 
-body > h3:last-of-type {
-    font-size: 16px;
+.booking-card h3 {
+    color: #d6a8ff;
+    margin-bottom: 8px;
+}
+
+.booking-card p {
+    color: #c4b5d4;
+}
+
+#empty-bookings {
     color: #a99bb9;
-    font-weight: 400;
-    border: none;
     padding: 20px;
     background: #1c1526;
     border-radius: 12px;
 }
 
-/* =========================================
-   MOVIE DESCRIPTION DIALOGS
-========================================= */
+/* MOVIE DIALOGS */
 
 dialog[id^="movie-description"] {
     width: min(90%, 520px);
     max-height: 85vh;
     overflow-y: auto;
-
     padding: 35px;
-
     color: #f5eaff;
     background: linear-gradient(145deg, #302040, #17111f);
-
     border: 1px solid #8052a7;
     border-radius: 22px;
-
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
-
     margin: auto;
 }
 
@@ -437,32 +379,28 @@ dialog[id^="movie-description"] p {
     color: #e3d1f3;
 }
 
-.close-dialog {
-    display: block;
-    margin: 25px auto 0;
-    padding: 12px 28px;
-
+.close-dialog,
+.select {
+    display: inline-block;
+    margin: 25px 5px 0;
+    padding: 12px 22px;
     color: white;
     background: linear-gradient(135deg, #bd75ff, #7136b5);
-
     border: none;
     border-radius: 10px;
-
     font-size: 14px;
     font-weight: bold;
-
     cursor: pointer;
     transition: 0.3s ease;
 }
 
-.close-dialog:hover {
+.close-dialog:hover,
+.select:hover {
     transform: translateY(-3px);
     box-shadow: 0 7px 20px rgba(189, 117, 255, 0.3);
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 650px) {
     body {
@@ -473,11 +411,7 @@ dialog[id^="movie-description"] p {
         justify-content: center;
     }
 
-    .Movie-card1,
-    .Movie-card2,
-    .Movie-card3,
-    .Movie-card4,
-    .Movie-card5 {
+    .movie-card {
         width: 100%;
         max-width: 350px;
     }
@@ -495,33 +429,10 @@ dialog[id^="movie-description"] p {
         width: 34px;
         height: 36px;
         font-size: 10px;
+        flex-shrink: 0;
     }
 
     dialog[id^="movie-description"] {
         padding: 23px;
     }
-}
-.select {
-    display: block;
-    margin: 25px auto 0;
-    padding: 12px 28px;
-
-    color: white;
-    background: linear-gradient(135deg, #bd75ff, #7136b5);
-
-    border: none;
-    border-radius: 10px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3s ease;
-
-}
-
-.select.selected {
-    background: linear-gradient(135deg, #3e7597, #465c79);
-    border: 1px solid #c084fc;
-    color: white;
 }
