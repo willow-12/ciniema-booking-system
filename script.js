@@ -285,3 +285,75 @@ bookingForm.addEventListener("submit", async (event) => {
 // =========================================
 
 updateTotal();
+
+// =========================================
+// DISPLAY SAVED BOOKINGS
+// =========================================
+
+async function loadBookings() {
+
+    try {
+
+        const response = await fetch("get_bookings.php");
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Could not load bookings.");
+        }
+
+        bookingList.innerHTML = "";
+
+        if (result.bookings.length === 0) {
+
+            bookingList.innerHTML = "<p>No bookings yet.</p>";
+
+            return;
+        }
+
+        result.bookings.forEach(booking => {
+
+            const bookingCard = document.createElement("div");
+            bookingCard.classList.add("booking-card");
+
+            const title = document.createElement("h3");
+            title.textContent = booking.movie_name;
+
+            const date = document.createElement("p");
+            date.textContent = `Date: ${booking.booking_date}`;
+
+            const time = document.createElement("p");
+            time.textContent = `Time: ${booking.booking_time}`;
+
+            const seats = document.createElement("p");
+            seats.textContent = `Seats: ${booking.seats}`;
+
+            const price = document.createElement("p");
+            price.textContent = `Total: ${Number(booking.total_price).toLocaleString()} birr`;
+
+            const id = document.createElement("p");
+            id.textContent = `Booking ID: ${booking.id}`;
+
+            bookingCard.append(
+                title,
+                date,
+                time,
+                seats,
+                price,
+                id
+            );
+
+            bookingList.appendChild(bookingCard);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+        bookingList.textContent = "Unable to load bookings.";
+
+    }
+
+}
+
+loadBookings();
