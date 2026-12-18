@@ -126,7 +126,7 @@ timeButtons.forEach(button => {
 
         button.classList.add("active");
 
-        selectedTime = button.textContent.trim();
+        selectedDate = button.dataset.date;
 
     });
 
